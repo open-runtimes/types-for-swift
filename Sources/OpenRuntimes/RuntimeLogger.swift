@@ -16,6 +16,9 @@ public class RuntimeLogger {
         }
 
         if enabled {
+            let logsDirectory = ProcessInfo.processInfo
+                .environment["OPEN_RUNTIMES_LOGS_DIRECTORY"] ?? "/mnt/logs"
+
             if id == "" {
                 let serverEnv = ProcessInfo.processInfo.environment["OPEN_RUNTIMES_ENV"]
                 if serverEnv == "development" {
@@ -27,8 +30,12 @@ public class RuntimeLogger {
                 self.id = id
             }
 
-            let logsUrl = URL(fileURLWithPath: "/mnt/logs/" + self.id + "_logs.log")
-            let errorsUrl = URL(fileURLWithPath: "/mnt/logs/" + self.id + "_errors.log")
+            if logsDirectory == "" {
+                return
+            }
+
+            let logsUrl = URL(fileURLWithPath: logsDirectory + "/" + self.id + "_logs.log")
+            let errorsUrl = URL(fileURLWithPath: logsDirectory + "/" + self.id + "_errors.log")
 
             if !FileManager.default.fileExists(atPath: logsUrl.path) {
                 _ = FileManager.default.createFile(atPath: logsUrl.path, contents: nil, attributes: nil)
