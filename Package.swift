@@ -12,9 +12,15 @@ let package = Package(
             targets: ["OpenRuntimes"]
         ),
     ],
+    dependencies: [
+        .package(url: "https://github.com/vapor/vapor.git", from: "4.75.0"),
+    ],
     targets: [
         .target(
-            name: "OpenRuntimes"
+            name: "OpenRuntimes",
+            dependencies: [
+                .product(name: "Vapor", package: "vapor"),
+            ]
         ),
     ]
 )

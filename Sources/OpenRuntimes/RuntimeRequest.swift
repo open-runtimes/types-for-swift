@@ -1,6 +1,9 @@
 import Foundation
+import Vapor
 
 public class RuntimeRequest {
+    /// The underlying Vapor Request, see context.req.raw
+    public let raw: Request
     public let bodyBinary: Data
     public let headers: [String: String]
     public let method: String
@@ -22,8 +25,10 @@ public class RuntimeRequest {
         port: Int?,
         path: String,
         queryString: String?,
-        query: [String: String]?
+        query: [String: String]?,
+        raw: Request
     ) {
+        self.raw = raw
         self.bodyBinary = bodyBinary
         self.headers = headers
         self.method = method
